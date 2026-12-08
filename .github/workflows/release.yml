@@ -81,20 +81,16 @@ jobs:
           fi
       
       - name: Run linter
-        run: npm run lint || echo "No linter configured"
-        continue-on-error: true
+        run: npm run lint
       
       - name: Type check
         run: npm run typecheck
-        continue-on-error: true
       
       - name: Run tests
         run: npm run test:run
-        continue-on-error: true
       
       - name: Build package
         run: npm run build
-        continue-on-error: true
       
       - name: Create Release Pull Request or Publish
         uses: changesets/action@v2
